@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Analizador de Créditos por País/Año</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/simple-statistics@7.8.7/dist/simple-statistics.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header>
+    <h1>📈 Analizador de <span class="tag">Créditos</span> — País & Año</h1>
+    <div class="row">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <label for="fileInput" style="color:var(--muted);font-size:12px;">Cargar archivo</label>
+        <input type="file" id="fileInput" name="fileInput" accept=".csv,.json" />
+      </div>
+      <button id="btnExport">Exportar estadísticas (CSV)</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <div class="field">
+        <label for="countrySearch">Buscador de país</label>
+        <input id="countrySearch" name="countrySearch" list="countryList" placeholder="Escribe un país…" />
+        <datalist id="countryList"></datalist>
+      </div>
+      <div class="field">
+        <label for="yearSelect">Filtrar por año (opcional)</label>
+        <select id="yearSelect" name="yearSelect">
+          <option value="">Todos</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Comparar por</label>
+        <div class="row">
+          <label class="pill"><input type="radio" name="cmpType" value="countries" checked> Países</label>
+          <label class="pill"><input type="radio" name="cmpType" value="years"> Años</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="cmpA">Comparar A vs B</label>
+        <div class="row">
+          <select id="cmpA" name="cmpA" aria-label="Comparar A"></select>
+          <select id="cmpB" name="cmpB" aria-label="Comparar B"></select>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Estadísticas — <span id="titleCountry">(Selecciona país)</span></h3>
+        <div class="stats" id="statsPane"></div>
+        <div class="row" style="margin-top:10px">
+          <span class="pill">Máximo y mínimo resaltados en gráficos</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Comparación</h3>
+        <div class="compare">
+          <div>
+            <canvas id="cmpScatter"></canvas>
+          </div>
+          <div>
+            <canvas id="cmpHist"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Histograma — Distribución</h3>
+        <canvas id="histChart"></canvas>
+      </div>
+      <div class="card">
+        <h3>Dispersión — Año vs Créditos</h3>
+        <canvas id="scatterChart"></canvas>
+      </div>
+    </section>
+
+    <p class="footer">Santiago Venegas - Todos los derechos reservados 2025</p>
+  </main>
+  <script src="index.js" defer></script>
+</body>
+
+</html>
